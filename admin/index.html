@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Owner dashboard — Take Us For Granite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header class="top">
+  <a href="../"><img src="../assets/logo.png" alt="Take Us For Granite" width="383" height="91"></a>
+  <span class="mono">Owner dashboard</span>
+  <button class="btn ghost" id="logout" hidden>Sign out</button>
+</header>
+
+<main>
+  <section class="card center" id="offline" hidden>
+    <h1>The backend isn't connected here.</h1>
+    <p>This dashboard needs the Take Us For Granite server. This copy of the site is being served as static files only, so there are no stored quote requests to show.</p>
+    <a class="btn" href="../">Back to the site</a>
+  </section>
+
+  <section class="card center" id="login" hidden>
+    <h1>Sign in</h1>
+    <form id="loginForm">
+      <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="quotes">Quote requests</button>
+      <button role="tab" aria-selected="false" data-tab="reviews">Reviews</button>
+    </div>
+
+    <div id="tab-quotes">
+      <div class="stats" id="stats"></div>
+      <div class="bar">
+        <input type="search" id="search" placeholder="Search name, email, city, ref…" aria-label="Search quote requests">
+        <a class="btn ghost" href="../api/admin/quotes.csv" download>Export CSV</a>
+      </div>
+      <p class="note" id="mailNote" hidden></p>
+      <div id="quotes"></div>
+    </div>
+
+    <div id="tab-reviews" hidden>
+      <form class="card" id="reviewForm">
+        <h2>Add a review</h2>
+        <p class="note">Only add reviews real customers have actually written, quoted in their own words.</p>
+        <div class="grid">
+          <label>Customer name<input name="name" required></label>
+          <label>Date <small>e.g. March 2026</small><input name="date"></label>
+          <label>Source <small>e.g. Houzz, Yelp, Google</small><input name="source"></label>
+          <label>Link to the original<input name="url" type="url" placeholder="https://"></label>
+        </div>
+        <label>Review text<textarea name="text" rows="3" required></textarea></label>
+        <p class="err" id="reviewErr" role="alert"></p>
+        <button class="btn" type="submit">Add review</button>
+      </form>
+      <div id="reviews"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js"></script>
+</body>
+</html>
