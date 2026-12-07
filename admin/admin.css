@@ -1,4 +1,4 @@
-:root{--paper:#eceae5;--bone:#f7f6f2;--ink:#1c1a16;--ink2:#57544e;--brand:#6a2c7a;--line:#1c1a1622;--serif:"Fraunces",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root{--paper:#eceae5;--bone:#f7f6f2;--ink:#1c1a16;--ink2:#57544e;--brand:#61045f;--line:#1c1a1622;--serif:"EB Garamond","Goudy Old Style",Garamond,Georgia,serif;--mono:"Gill Sans","Gill Sans Nova","Cabin","Trebuchet MS",sans-serif}
 *{box-sizing:border-box;margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5}
 button,input,select,textarea{font:inherit;color:inherit}

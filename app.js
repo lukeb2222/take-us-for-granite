@@ -355,7 +355,7 @@ function calc(){
   $('#planSvg').innerHTML = `<defs><pattern id="pp" patternUnits="userSpaceOnUse" width="320" height="320"><image href="${tex}" width="320" height="320"/></pattern></defs>
     <rect x="10" y="14" width="${w.toFixed(1)}" height="${d.toFixed(1)}" fill="url(#pp)" stroke="#1c1a16" stroke-width="1.5"/>
     ${isl ? `<rect x="${(10 + Math.max(0, (w - il * sc) / 2)).toFixed(1)}" y="${(d + 44).toFixed(1)}" width="${(il * sc).toFixed(1)}" height="${(iw * sc * 2.2).toFixed(1)}" fill="url(#pp)" stroke="#1c1a16" stroke-width="1.5"/>` : ''}
-    <text x="10" y="${(d + 30).toFixed(1)}" font-family="IBM Plex Mono,monospace" font-size="10" fill="#57544e">${run} FT</text>`;
+    <text x="10" y="${(d + 30).toFixed(1)}" font-family="Gill Sans,Cabin,sans-serif" font-size="10" fill="#57544e">${run} FT</text>`;
 }
 calc();
 
